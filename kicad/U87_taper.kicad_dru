@@ -1,0 +1,7 @@
+(version 1)
+# High-impedance nodes (FET gate and capsule diaphragm, 1G to ground).
+# Other signal copper stays at least 1 mm away. GND may come close: it is at
+# the same 0 V and acts as a guard. The FET's own legs are exempt (fixed by the part).
+(rule hiz_spacing
+  (constraint clearance (min 1mm))
+  (condition "(A.NetName == 'GATE' || A.NetName == 'FD') && B.NetName != A.NetName && B.NetName != 'GND' && !(A.memberOfFootprint('Q1') && B.memberOfFootprint('Q1'))"))
