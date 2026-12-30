@@ -81,7 +81,7 @@ Alibaba listings move around, but the actual sellers seem to use the same produc
 
 **The input is in the air.** The capsule side of C4 and the FET gate are both about 1 gigaohm. At that level, a tiny leak across the board (flux, dust, humidity) can show up as noise or crackle. So v5 keeps them off the board completely:
 - **J1 (RED DIAPH)** and **J6 (GATE POST)** are PTFE (Teflon) turrets in plain holes, with no copper around them. Press them in and **do not solder their bottom pins**.
-- The capsule's red wire, R6 and C4 solder to the top of J1. C4, R7 and the FET's middle (gate) leg solder to the top of J6. C4 lies flat between the two posts.
+- The capsule's red wire, R6 and C4 solder to the top of J1. C4, R7 and the FET's middle (gate) leg solder to the top of J6. C4 hangs in the air between the two post tops, not touching the board.
 - **The black capsule wire (BLK BACK) goes in a plain plated hole,** like the transformer wires. The backplate side is about 1,000 times less sensitive, so it doesn't need a post.
 - High-voltage parts are at least 6 mm from the input. KiCad's design rule check shows 0 errors.
 
@@ -102,17 +102,18 @@ The vintage U87 circuit, simplified to cardioid only: no pad, no low cut, no pat
 
 ## Build notes
 
-1. **Solder everything except the input first:** all parts other than J1, J6, C4, R6, R7 and Q1. Clean the board with 99% IPA and let it dry fully.
+1. **Solder everything except the input first:** all parts other than J1, J6, C4, R6, R7 and Q1.
 2. **Build the input** (see the picture below). Handle the 1G resistors by the leads only, and don't touch these joints with your fingers.
 
    ![Side view of the input](images/input_side_view.png)
 
    1. Press both PTFE posts (J1 at RED DIAPH, J6 at GATE POST) straight down until the flange sits on the board. Do not solder their bottom pins.
-   2. Solder R6's bottom lead in its pad and bend its top lead over to the top of J1. Stand R7 in its pad next to J6 and bend its top lead over to J6.
-   3. Lay C4 flat between the two posts and bend its leads up to the post tops.
-   4. Put only the FET's two outer legs (D and S) through the board, flat side toward the capsule end, left leg in the square D pad. Bend the middle (gate) leg back to J6.
-   5. Solder the J6 joint (C4, R7, gate leg), then the J1 joint (C4, R6), each quickly, with a heat sink clip on C4's lead between the post and its body.
-   6. Nothing on these joints should touch the board or any other part. Clean them with 99% IPA.
+   2. Solder R6's bottom lead in its pad. Stand R7 in its pad next to J6. Put only the FET's two outer legs (D and S) through the board, flat side toward the capsule end, left leg in the square D pad, and solder them.
+   3. **Clean the whole board with 99% IPA now** and let it dry fully. C4 goes in after this, because alcohol is hard on polystyrene caps.
+   4. Hang C4 in the air between the two post tops, using its own leads. Trim each lead so it just reaches its post. C4 should not touch the board or anything else.
+   5. Bend R6's top lead to the top of J1, and R7's top lead and the FET's middle (gate) leg to the top of J6.
+   6. Solder the J6 joint (C4, R7, gate leg), then the J1 joint (C4, R6), each quickly, with a heat sink clip on C4's lead between the post and its body.
+   7. Check that nothing on these joints touches the board or any other part. If a joint needs cleaning, use a cotton swab barely damp with IPA on the joint only, and keep it off C4.
 3. **Capsule wires:** tin each wire first and solder quickly (2 to 3 s). Red goes to the top of J1 (keep the heat sink clip on C4's lead). Black goes through the BLK BACK hole and is soldered on the back.
 4. **Set the bias** with 48 V phantom on, using the test pads: adjust RV1 until **DRN is about halfway between SRC and V21** (C10 +). Example: SRC 3.9 V, V21 20.1 V, DRN 12 V. SRC should be under 5 V. You can replace RV1 with a fixed resistor (R11) afterward.
 5. **Polarity:** find which wire of each transformer pair is "A" with a 1.5 V battery test and tape it. In our build, taped black to BLK A and taped yellow to **YEL A** came out inverted, so use **YEL B** for the taped yellow wire. Check with a plosive "P" test: the first swing should go up.
