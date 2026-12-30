@@ -1,6 +1,7 @@
 Ref,Value,Qty,Type / notes,Example part (Mouser #)
 J1,Capsule turret (red / front diaphragm),1,Turret terminal,534-11218 (Keystone 11218)
 J2,Capsule turret (black / backplate),1,Turret terminal,534-11218 (Keystone 11218)
+J6,Gate post (v5 board only),1,PTFE-insulated turret; same part as J1/J2; not used on v4,534-11218 (Keystone 11218)
 C4,470pF,1,Polystyrene (Styroflex) axial; about 8 mm body; lies flat on 12.7 mm holes,Dany's polystyrene cap kit (microphonediy.com)
 C6,220pF,1,Polystyrene (Styroflex) axial; about 8 mm body; lies flat on 12.7 mm holes,Dany's polystyrene cap kit (microphonediy.com)
 R6,1G,1,High-value resistor; handle by leads only,279-RGP0207CHK1G0 (TE)
