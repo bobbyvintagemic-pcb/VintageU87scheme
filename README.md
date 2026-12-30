@@ -12,7 +12,7 @@ A free, open 2-layer board for building a vintage-style U87 FET condenser mic (c
 | **Buy the parts** | `BOM.csv` | Opens in Excel, Numbers or Google Sheets. Every part, its value, and an example Mouser part number you can paste into Mouser's search. |
 | **Build it** | This README (build notes below), `U87_taper_v4_schematic.pdf`, and the pictures in `images/` | Follow the build notes. Each part's name and value is printed on the board next to it. |
 | **Hear what it sounds like** | `samples/` | WAV recordings from the finished mic. |
-| **Try the air-gate version (optional, untested)** | the `v5_adjusted_air_gate_connection_UNTESTED/` folder | Same circuit and parts as v4, with the FET moved closer to the capsule and the gate soldered to an insulated PTFE post instead of the board. See "Optional v5: air-gate version" below. If this is your first build, use v4. |
+| **Try the air-gate version (optional, untested)** | the `v5_adjusted_air_gate_connection_UNTESTED/` folder | Same circuit and parts as v4, with the whole high-impedance input (capsule to FET gate) on insulated PTFE posts instead of the board. See "Optional v5: air-gate version" below. If this is your first build, use v4. |
 | **Change the design** | `kicad/` folder | Only needed if you want to edit the board. Open `U87_taper.kicad_pro` in KiCad 10 (free). |
 
 **If you only want to build one, you need just three things:** the gerbers zip (to order boards), `BOM.csv` (to order parts) and this README (to build). You can ignore the `kicad/` folder.
@@ -84,27 +84,33 @@ Alibaba listings move around, but the actual sellers seem to use the same produc
 
 ## Optional v5: air-gate version (untested)
 
-After I shared v4, a builder on GroupDIY suggested putting the FET as close to the capsule as possible and wiring the gate "in the air". The gate is the most sensitive point in the mic (about 1 gigaohm), so keeping it off the board means no leakage across the fiberglass and less stray capacitance. v5 does that:
+After I shared v4, builders on GroupDIY suggested keeping the high-impedance input off the board (the capsule side of C4 and the FET gate are both about 1 gigaohm). Bare fiberglass, flux and humidity can leak a tiny current into those points, which shows up as noise or crackle. v5 takes the whole input off the board:
 
-- **The FET sits about 18 mm from the capsule turrets** instead of about 24 mm, and the gate joint is about 14 mm from them.
-- **The gate never touches the board.** The FET's middle leg, the gate end of C4 and the gate end of R7 all solder to the top of a **PTFE (Teflon) post**, J6, marked **GATE POST** on the board. The post is a Keystone 11218, the same part as the capsule turrets, pressed into a plain hole with no copper around it on either side.
-- Same circuit and parts as v4, plus one extra 11218 for the post (it's in `BOM.csv` as J6). The trimmer (RV1) is turned around, and R9 and R10 now stand upright (same resistors).
-- Passes the same checks as v4: no joints over the frame rails, tall parts within 10 mm of center, plastic parts at least 6 mm from the turrets, high-voltage parts at least 6 mm from the gate, 0 errors in KiCad's design rule check.
+- **Two PTFE (Teflon) posts in plain holes, with no copper around them:**
+  - **J1 (red capsule turret):** the capsule's red wire, the FD end of R6 and the FD end of C4 solder to its top.
+  - **J6 (gate post, marked GATE POST):** the other end of C4, the gate end of R7 and the FET's middle leg solder to its top.
+  - Both are Keystone 11218, the same part as the black capsule turret. Press them in and **do not solder their bottom pins**.
+- **C4 lies flat between the two posts,** so the path from capsule to gate never touches the board.
+- **C11 and C13 are small radial caps laid on their side** (4 to 5 mm diameter) instead of axial ones, which are harder to find.
+- R7, R9 and R10 stand upright, and the trimmer is turned around. Same circuit and values as v4.
+- The FET sits about 23 mm from the capsule turrets, about the same as v4. C4 has to stay 6 mm from the red turret so soldering the capsule wire won't melt it, and that sets the spacing. Instead of moving the FET closer, v5 takes the input off the board completely.
+- Passes the same checks as v4: no joints over the frame rails, tall parts within 10 mm of center, plastic parts at least 6 mm from the turrets, high-voltage parts at least 6 mm from the input, 0 errors in KiCad's design rule check.
 - **Nobody has built v5 yet.** v4 is the safer first build.
 
 ![v5 board top](v5_adjusted_air_gate_connection_UNTESTED/images/board_top.png)
 
-All v5 files are in their own folder, `v5_adjusted_air_gate_connection_UNTESTED/`, so they don't get mixed up with v4: `gerbers/U87_taper_v5_air_gerbers.zip` (order boards), `U87_taper_v5_air_schematic.pdf`, `kicad/` (KiCad files) and `images/`. Use the same `BOM.csv` as v4, plus J6.
+All v5 files are in their own folder, `v5_adjusted_air_gate_connection_UNTESTED/`, so they don't get mixed up with v4: `gerbers/U87_taper_v5_air_gerbers.zip` (order boards), `U87_taper_v5_air_schematic.pdf`, `kicad/` (KiCad files) and `images/`. Use the same `BOM.csv` (see the v5 notes on J1, J6, C11 and C13).
 
-**Building the gate post** (do this last, after everything else is soldered and cleaned):
+**Building the v5 input** (do this last, after everything else is soldered and cleaned):
 
-![Side view of the gate post joint](v5_adjusted_air_gate_connection_UNTESTED/images/gate_post_side_view.png)
+![Side view of the v5 input](v5_adjusted_air_gate_connection_UNTESTED/images/input_side_view.png)
 
-1. Press the PTFE post (J6) into its hole at GATE POST, straight down, until its flange sits on the board. **Do not solder its bottom pin.** Unlike the capsule turrets, the post has no pad to bridge to, and it must stay unconnected.
-2. Solder C4's left lead in its pad (FD side) and R7's top lead in its pad (ground, between the turrets). Leave their other leads long and pointing at the post. Seat C4's body toward its pad, so its free lead is as long as possible.
-3. Put only the FET's two outer legs (D and S) through the board, flat side toward the post, same as v4. Bend the middle (gate) leg back to the post.
-4. Wrap or lay all three leads on the top of the post and solder them quickly. Clip a heat sink (or tweezers) on C4's lead between the post and its body, because polystyrene melts easily. Trim the extra lead.
-5. Nothing on the gate should touch the board or any other part. Clean the joint with 99% IPA and don't touch it with your fingers.
+1. Press both PTFE posts (J1 at RED DIAPH, J6 at GATE POST) straight down into their holes until the flange sits on the board. Do not solder their bottom pins.
+2. Solder R6's bottom lead (ground) in its pad, and bend its top lead over to the top of J1. Stand R7 in its ground pad next to J6 and bend its top lead over to J6.
+3. Lay C4 flat between the two posts and bend its leads up to the post tops.
+4. Put only the FET's two outer legs (D and S) through the board, flat side toward the turrets. Bend the middle (gate) leg back to J6.
+5. Solder the J6 joint (C4, R7, gate leg), then the J1 joint (C4, R6), each quickly, with a heat sink clip on C4's lead between the post and its body. Solder the capsule's red wire to J1 last, again with the clip on C4's lead.
+6. Nothing on these joints should touch the board or any other part. Clean them with 99% IPA and don't touch them with your fingers.
 
 ## Circuit
 
