@@ -12,6 +12,7 @@ A free, open 2-layer board for building a vintage-style U87 FET condenser mic (c
 | **Buy the parts** | `BOM.csv` | Opens in Excel, Numbers or Google Sheets. Every part, its value, and an example Mouser part number you can paste into Mouser's search. |
 | **Build it** | This README (build notes below), `U87_taper_v4_schematic.pdf`, and the pictures in `images/` | Follow the build notes. Each part's name and value is printed on the board next to it. |
 | **Hear what it sounds like** | `samples/` | WAV recordings from the finished mic. |
+| **Try the air-gate version (optional, untested)** | the `v5_adjusted_air_gate_connection_UNTESTED/` folder | Same circuit and parts as v4, with the FET moved closer to the capsule and the gate wired in the air. See "Optional v5: air-gate version" below. If this is your first build, use v4. |
 | **Change the design** | `kicad/` folder | Only needed if you want to edit the board. Open `U87_taper.kicad_pro` in KiCad 10 (free). |
 
 **If you only want to build one, you need just three things:** the gerbers zip (to order boards), `BOM.csv` (to order parts) and this README (to build). You can ignore the `kicad/` folder.
@@ -80,6 +81,26 @@ Alibaba listings move around, but the actual sellers seem to use the same produc
 - Plastic parts at least 6 mm from the capsule turrets, so soldering the capsule wires won't heat the polystyrene caps.
 - Wire pads 3.9 mm apart.
 - All high-impedance spacing kept equal to v3 or better (high-voltage nets at least 6 mm from the FET gate copper, 1 mm keep-out around the gate).
+
+## Optional v5: air-gate version (untested)
+
+After I shared v4, a builder on GroupDIY suggested putting the FET as close to the capsule as possible and wiring the gate "in the air". The gate is the most sensitive point in the mic (about 1 gigaohm), so keeping it off the board means no leakage across the fiberglass and less stray capacitance. v5 does that:
+
+- **The FET sits about 17 mm from the capsule turrets** instead of about 24 mm, and the gate joint is about 14 mm from them.
+- **The gate has no pads or copper at all.** The FET's middle leg, the gate end of C4 and the gate end of R7 are soldered together in the air, above the spot marked **GATE AIR**.
+- Same circuit, same parts and same body fit rules as v4. The trimmer (RV1) is turned around, and R9 and R10 now stand upright (same resistors).
+- Passes the same checks as v4: no joints over the frame rails, tall parts within 10 mm of center, plastic parts at least 6 mm from the turrets, high-voltage parts at least 6 mm from the gate, 0 errors in KiCad's design rule check.
+- **Nobody has built v5 yet.** v4 is the safer first build. v5 is for people who are comfortable with a bit of point-to-point work.
+
+![v5 board top](v5_adjusted_air_gate_connection_UNTESTED/images/board_top.png)
+
+All v5 files are in their own folder, `v5_adjusted_air_gate_connection_UNTESTED/`, so they don't get mixed up with v4: `gerbers/U87_taper_v5_air_gerbers.zip` (order boards), `U87_taper_v5_air_schematic.pdf`, `kicad/` (KiCad files) and `images/`. Use the same `BOM.csv` as v4.
+
+**Building the air gate** (do this last, after everything else is soldered and cleaned):
+1. Solder C4's left lead in its pad (FD side) and R7's top lead in its pad (ground, between the turrets). Leave their other leads long and pointing at the GATE AIR spot. Seat C4's body toward its pad, so its free lead is as long as possible.
+2. Put only the FET's two outer legs (D and S) through the board, flat side toward the turrets, same as v4. Bend the middle (gate) leg forward toward the turrets, so it sticks out about 3 to 5 mm above the board.
+3. Bring the free leads of C4 and R7 up to the gate leg, hold them together and solder quickly. Clip a heat sink (or tweezers) on C4's lead between the joint and its body, because polystyrene melts easily. Trim the extra lead.
+4. Nothing in the joint should touch the board or any other part. Clean it with 99% IPA and don't touch it with your fingers.
 
 ## Circuit
 
