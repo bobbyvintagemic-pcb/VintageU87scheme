@@ -1,27 +1,27 @@
 Ref,Value,Qty,Type / notes,Example part (Mouser #)
-J1,Capsule turret (red / front diaphragm),1,PTFE-insulated turret. v4: bridge solder from the pad to the pin on the back. v5: plain hole; do not solder the bottom pin,534-11218 (Keystone 11218)
-J2,Capsule turret (black / backplate),1,Turret terminal,534-11218 (Keystone 11218)
-J6,Gate post (v5 board only),1,PTFE-insulated turret; same part as J1/J2; plain hole; do not solder the bottom pin; not used on v4,534-11218 (Keystone 11218)
+J1,Capsule turret (red / front diaphragm),1,PTFE-insulated turret in a plain hole; press in; do not solder the bottom pin,534-11218 (Keystone 11218)
+J2,Black capsule wire (backplate),0,Plain plated hole; push the wire through and solder; no part needed,
+J6,Gate post (GATE POST),1,PTFE-insulated turret in a plain hole; press in; do not solder the bottom pin,534-11218 (Keystone 11218)
 C4,470pF,1,Polystyrene (Styroflex) axial; about 8 mm body; lies flat on 12.7 mm holes,Dany's polystyrene cap kit (microphonediy.com)
 C6,220pF,1,Polystyrene (Styroflex) axial; about 8 mm body; lies flat on 12.7 mm holes,Dany's polystyrene cap kit (microphonediy.com)
 R6,1G,1,High-value resistor; handle by leads only,279-RGP0207CHK1G0 (TE)
-R7,1G,1,High-value resistor; handle by leads only,279-RGP0207CHK1G0 (TE)
+R7,1G,1,High-value resistor; stands up; handle by leads only,279-RGP0207CHK1G0 (TE)
 Q1,2N3819,1,N-JFET TO-92,610-2N3819 (Central Semi)
 RV1,25K,1,Bias trimmer; Vishay T93YA footprint,72-T93YA-25K
 R11,select,0-1,Optional fixed resistor in place of RV1 after trimming; stands up,
 C8,22uF 6.3V,1,Tantalum; 2.5 mm leads; polarized,80-T350D226K006AT (KEMET)
 R8,1M,1,Metal film,71-CMF551M0000FKEB
 C5,0.033uF 100V,1,Film; 5 mm pitch,505-MKP20.033/100/5 (WIMA)
-R9,6.8K,1,Metal film,71-CMF556K8000FKEB
-R10,560R,1,Metal film,MFR-25FBF52-560R (Yageo)
+R9,6.8K,1,Metal film; stands up,71-CMF556K8000FKEB
+R10,560R,1,Metal film; stands up,MFR-25FBF52-560R (Yageo)
 C9,0.47uF 63V,1,Film; 5 mm pitch,505-MKS2.47/63/10 (WIMA)
 R12,47K,1,Metal film; stands up,71-CCF07-G-47K-E3
 C7,1uF 35V,1,Tantalum; 2.54 mm leads; polarized,80-T351A105K35AT-TR (KEMET)
 R13,330K,1,Metal film,71-RN55C3303F
 R15,150K,1,Metal film; stands up,MFR-25FBF52-150K (Yageo)
 R16,150K,1,Metal film; stands up,MFR-25FBF52-150K (Yageo)
-C11,2.2uF 63V,1,Electrolytic; polarized. v4: axial (this Mouser part). v5: radial 4 to 5 mm dia laid on its side (e.g. Multicomp Pro MCMR63V225M4X7: 4 x 7 mm),594-2222-021-38228 (Vishay; v4 axial)
-C13,2.2uF 63V,1,Electrolytic; polarized. v4: axial (this Mouser part). v5: radial 4 to 5 mm dia laid on its side (e.g. Multicomp Pro MCMR63V225M4X7: 4 x 7 mm),594-2222-021-38228 (Vishay; v4 axial)
+C11,2.2uF 63V,1,Radial electrolytic 4 to 5 mm dia; laid on its side; polarized,Multicomp Pro MCMR63V225M4X7 (4 x 7 mm; Farnell/element14) or any 63V 2.2uF radial from a real brand
+C13,2.2uF 63V,1,Radial electrolytic 4 to 5 mm dia; laid on its side; polarized,Multicomp Pro MCMR63V225M4X7 (4 x 7 mm; Farnell/element14) or any 63V 2.2uF radial from a real brand
 R14,10K,1,Metal film; stands up,71-CCF0710K0JKE36
 C10,4.7uF 35V,1,Tantalum; 3.18 mm leads; polarized,80-T355E475K035AT (KEMET)
 C12,10uF 63V,1,Radial electrolytic; 2 mm pitch; polarized,63YXJ10M5X11 (Rubycon)
