@@ -100,7 +100,7 @@ All v5 files are in their own folder, `v5_adjusted_air_gate_connection_UNTESTED/
 
 ![Side view of the gate post joint](v5_adjusted_air_gate_connection_UNTESTED/images/gate_post_side_view.png)
 
-1. Press the PTFE post (J6) into its hole at GATE POST, straight down, until its flange sits on the board. Leave the bottom pin unconnected.
+1. Press the PTFE post (J6) into its hole at GATE POST, straight down, until its flange sits on the board. **Do not solder its bottom pin.** Unlike the capsule turrets, the post has no pad to bridge to, and it must stay unconnected.
 2. Solder C4's left lead in its pad (FD side) and R7's top lead in its pad (ground, between the turrets). Leave their other leads long and pointing at the post. Seat C4's body toward its pad, so its free lead is as long as possible.
 3. Put only the FET's two outer legs (D and S) through the board, flat side toward the post, same as v4. Bend the middle (gate) leg back to the post.
 4. Wrap or lay all three leads on the top of the post and solder them quickly. Clip a heat sink (or tweezers) on C4's lead between the post and its body, because polystyrene melts easily. Trim the extra lead.
@@ -123,7 +123,8 @@ The vintage U87 circuit, simplified to cardioid only: no pad, no low cut, no pat
 
 1. **The FET goes in the Q1 footprint** (marked Q1 with D G S letters), not in the GND / SRC / DRN test pads below it. Flat side toward the turrets, left leg in the square D pad. Solder it last.
 2. Clean the high-impedance area (C4, R6, R7, FET, turrets, marked CLEAN WELL) very well with 99% IPA and let it dry fully. Handle the 1G resistors by the leads only.
-3. Capsule wires: tin the wire first, solder quickly (2 to 3 s).
+3. **Capsule turrets (J1, J2):** the Keystone 11218 turret's brass pin sits inside a Teflon sleeve, so it is insulated from the board. Pushing it in does not connect it. Press it in until it sits flush, then on the back, solder from the copper pad over the Teflon to the brass pin, so the solder bridges the two. Check with a meter that each turret connects to its pad.
+   Capsule wires: tin the wire first, solder quickly (2 to 3 s).
 4. **Set the bias** with 48 V phantom on, using the test pads: adjust RV1 until **DRN is about halfway between SRC and V21** (C10 +). Example: SRC 3.9 V, V21 20.1 V, DRN 12 V. SRC should be under 5 V. You can replace RV1 with a fixed resistor (R11) afterward.
 5. **Polarity:** find which wire of each transformer pair is "A" with a 1.5 V battery test and tape it. In our build, taped black to BLK A and taped yellow to **YEL A** came out inverted, so use **YEL B** for the taped yellow wire. Check with a plosive "P" test: the first swing should go up.
 6. Slide the body on and make sure nothing presses hard against it.
