@@ -4,6 +4,7 @@
 
 What is different from v4:
 - The whole high-impedance input is off the board. The red capsule turret (J1) and a new gate post (J6) are Keystone 11218 PTFE turrets in plain holes with no copper. C4 lies flat between them. R6, C4 and the capsule's red wire solder to the top of J1. C4, R7 and the FET's middle leg solder to the top of J6.
+- The black capsule turret (J2) is the same as v4: plated hole, and you bridge solder from the pad over the Teflon to the pin on the back. The backplate side is much less sensitive, so it doesn't need isolation.
 - C11 and C13 are small radial caps laid on their side instead of axial ones.
 - R7, R9 and R10 stand upright, and the trimmer is turned around. Same circuit and values as v4 (use the main `BOM.csv`, which has v5 notes for J1, J6, C11 and C13).
 

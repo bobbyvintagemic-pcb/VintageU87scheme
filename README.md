@@ -90,6 +90,7 @@ After I shared v4, builders on GroupDIY suggested keeping the high-impedance inp
   - **J1 (red capsule turret):** the capsule's red wire, the FD end of R6 and the FD end of C4 solder to its top.
   - **J6 (gate post, marked GATE POST):** the other end of C4, the gate end of R7 and the FET's middle leg solder to its top.
   - Both are Keystone 11218, the same part as the black capsule turret. Press them in and **do not solder their bottom pins**.
+  - **The black capsule turret (J2) stays the same as v4:** plated hole, and you still bridge solder from the pad over the Teflon to the brass pin on the back. The backplate side feeds the capsule its polarizing voltage through a 1M resistor and the feedback parts, so it is about 1,000 times less sensitive than the red side and doesn't need isolation. The turret there is just a sturdy post for the thin capsule wire.
 - **C4 lies flat between the two posts,** so the path from capsule to gate never touches the board.
 - **C11 and C13 are small radial caps laid on their side** (4 to 5 mm diameter) instead of axial ones, which are harder to find.
 - R7, R9 and R10 stand upright, and the trimmer is turned around. Same circuit and values as v4.
@@ -105,7 +106,7 @@ All v5 files are in their own folder, `v5_adjusted_air_gate_connection_UNTESTED/
 
 ![Side view of the v5 input](v5_adjusted_air_gate_connection_UNTESTED/images/input_side_view.png)
 
-1. Press both PTFE posts (J1 at RED DIAPH, J6 at GATE POST) straight down into their holes until the flange sits on the board. Do not solder their bottom pins.
+1. Press both PTFE posts (J1 at RED DIAPH, J6 at GATE POST) straight down into their holes until the flange sits on the board. Do not solder their bottom pins. (The black turret J2 is different: bridge-solder it on the back like v4.)
 2. Solder R6's bottom lead (ground) in its pad, and bend its top lead over to the top of J1. Stand R7 in its ground pad next to J6 and bend its top lead over to J6.
 3. Lay C4 flat between the two posts and bend its leads up to the post tops.
 4. Put only the FET's two outer legs (D and S) through the board, flat side toward the turrets. Bend the middle (gate) leg back to J6.
